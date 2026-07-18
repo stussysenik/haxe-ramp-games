@@ -1,0 +1,4 @@
+-cp src
+-lib utest
+--main engine.TestRunner
+--interp

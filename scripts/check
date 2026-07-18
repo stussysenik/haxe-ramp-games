@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export HAXE_STD_PATH="${HAXE_STD_PATH:-/opt/homebrew/lib/haxe/std}"
+
+echo "::group::Format check"
+haxelib run formatter -s . --check 2>&1 || {
+  echo "::error::Format check failed — run 'haxelib run formatter -s .' to fix."
+  exit 1
+}
+echo "::endgroup::"
+
+echo "::group::Lint (checkstyle)"
+haxelib run checkstyle -s packages 2>&1 || {
+  echo "::error::Lint check failed."
+  exit 1
+}
+echo "::endgroup::"
+
+echo "::group::Unit tests (interp)"
+haxe test.hxml 2>&1 || {
+  echo "::error::Tests failed."
+  exit 1
+}
+echo "::endgroup::"
+
+echo "All gates green."

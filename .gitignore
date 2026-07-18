@@ -1,0 +1,28 @@
+# Build outputs
+bin/
+build/
+dist/
+*.js
+!**/node_modules/**
+!web/**/*.js
+
+# Haxe
+*.zip
+*.n
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dependencies
+node_modules/
+.haxelib/
+
+# Temp
+tmp/
+temp/
+*.log

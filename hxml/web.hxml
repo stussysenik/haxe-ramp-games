@@ -1,0 +1,11 @@
+# Web build — compiles the pure sim packages + thin canvas shell to JS.
+# The shell (web/src) is the ONLY code allowed to import js.Browser; the
+# packages stay framework-free (see design.md Decision 2).
+-cp packages/engine/src
+-cp packages/sims/src
+-cp packages/progress/src
+-cp web/src
+--main Main
+--js web/game.js
+-D js-es=6
+-dce full

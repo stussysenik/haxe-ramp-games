@@ -1,0 +1,6 @@
+-cp packages/engine/src
+-cp packages/sims/src
+-cp packages/progress/src
+-lib utest
+--main TestRunner
+--interp

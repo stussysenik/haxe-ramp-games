@@ -1,0 +1,5 @@
+-cp src
+-cp ../engine/src
+-lib utest
+--main sims.TestRunner
+--interp

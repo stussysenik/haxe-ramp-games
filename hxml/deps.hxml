@@ -1,0 +1,5 @@
+# Pinned haxelib dependencies for FISSION suite
+# Install: haxelib install hxml/deps.hxml
+utest 1.13.2
+formatter 1.18.0
+checkstyle 2.9.0

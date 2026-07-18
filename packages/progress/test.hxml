@@ -1,0 +1,4 @@
+-cp src
+-lib utest
+--main progress.TestRunner
+--interp
